@@ -9,19 +9,14 @@
   <meta property="og:type" content="website" />
   <title>Reliance Legal Services | Law Firm</title>
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
-  <!-- Stylesheet -->
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
 
-  <!-- ═══════════════════════════════════════════════════════
-       NAV
-  ═══════════════════════════════════════════════════════════ -->
+  <!-- NAV -->
   <nav id="nav" role="navigation" aria-label="Main navigation">
     <div class="container nav-inner">
       <a href="#" class="nav-logo">Reliance<span> Legal </span>Services</a>
@@ -30,31 +25,32 @@
         <li><a href="#practice">Practice Areas</a></li>
         <li><a href="#team">Our Team</a></li>
         <li><a href="#testimonials">Results</a></li>
-        <li style="text-align: center"><a href="#contact" class="nav-cta">Free Consultation</a></li>
+        <li><a href="#contact">Free Consultation</a></li>
+        <li><a href="documents.html" class="btn nav-cta">Documents</a></li>
       </ul>
-      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)">
+      <!-- JS binds the click; no onclick attribute needed -->
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
 
-  <!-- Mobile Menu -->
+  <!-- MOBILE MENU -->
   <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation">
-    <a href="#about"        onclick="closeMenu()">About</a>
-    <a href="#practice"     onclick="closeMenu()">Practice Areas</a>
-    <a href="#team"         onclick="closeMenu()">Our Team</a>
-    <a href="#testimonials" onclick="closeMenu()">Results</a>
-    <a href="#contact"      onclick="closeMenu()" class="nav-cta">Free Consultation</a>
+    <a href="#about">About</a>
+    <a href="#practice">Practice Areas</a>
+    <a href="#team">Our Team</a>
+    <a href="#testimonials">Results</a>
+    <a href="#contact">Free Consultation</a>
+    <a href="documents.html" class="btn nav-cta">Documents</a>
   </div>
 
-  <!-- ═══════════════════════════════════════════════════════
-       HERO
-  ═══════════════════════════════════════════════════════════ -->
+  <!-- HERO -->
   <section id="hero" aria-label="Hero">
     <div class="hero-grid-lines" aria-hidden="true"></div>
     <div class="container">
       <div class="hero-inner">
-        <p class="hero-eyebrow">Established 20XX · Dhaka, Bangladesh</p>
+        <p class="hero-eyebrow">Established 1987 · Dhaka, Bangladesh</p>
         <h1 class="hero-title">
           Justice Is Not<br />a Privilege —<br />It's a <em>Right.</em>
         </h1>
@@ -62,16 +58,15 @@
           Reliance Legal Services delivers strategic, relentless legal representation across corporate law, litigation, and personal injury. We stand beside our clients from the first consultation to the final verdict.
         </p>
         <div class="hero-actions">
-          <a href="#contact" class="btn-primary">
+          <a href="#contact" class="btn btn-primary">
             Schedule Consultation
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
-          <a href="#practice" class="btn-outline">Our Practice Areas</a>
+          <a href="#practice" class="btn btn-outline">Our Practice Areas</a>
         </div>
       </div>
     </div>
 
-    <!-- Rotating badge -->
     <div class="hero-badge" aria-hidden="true">
       <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -90,9 +85,7 @@
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════════════════
-       TRUST BAR
-  ═══════════════════════════════════════════════════════════ -->
+  <!-- TRUST BAR -->
   <section id="trust" aria-label="Key statistics">
     <div class="container">
       <div class="trust-grid">
@@ -116,9 +109,7 @@
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════════════════
-       ABOUT
-  ═══════════════════════════════════════════════════════════ -->
+  <!-- ABOUT -->
   <section id="about" aria-labelledby="about-heading">
     <div class="container">
       <div class="about-grid">
@@ -128,12 +119,13 @@
           <div class="about-img-wrap">
             <div class="about-img-bg">
               <div class="about-img-icon" aria-hidden="true">
-                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <!-- fill="currentColor" so the CSS `color` property drives the fill colour -->
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
                   <rect x="95" y="20" width="10" height="150" rx="2"/>
                   <rect x="60" y="20" width="80" height="6" rx="3"/>
                   <circle cx="100" cy="18" r="8"/>
-                  <line x1="100" y1="46" x2="40" y2="90" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
-                  <line x1="100" y1="46" x2="160" y2="90" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+                  <line x1="100" y1="46" x2="40" y2="90" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+                  <line x1="100" y1="46" x2="160" y2="90" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
                   <ellipse cx="40" cy="100" rx="30" ry="14"/>
                   <ellipse cx="160" cy="100" rx="30" ry="14"/>
                   <rect x="80" y="168" width="40" height="8" rx="2"/>
@@ -148,12 +140,12 @@
         </div>
 
         <div class="about-content">
-          <div class="section-label reveal">About the Firm</div>
+          <div class="section-eyebrow reveal">About the Firm</div>
           <h2 id="about-heading" class="about-title reveal reveal-delay-1">
             A Legacy Built on <em>Integrity</em> and Results
           </h2>
           <p class="about-body reveal reveal-delay-2">
-            Founded in 20XX, our firm has grown from a single-attorney practice into one of the most respected legal institutions in the region. We handle complex matters with the precision of seasoned litigators and the personal care of trusted advisors.
+            Founded in 1987, our firm has grown from a single-attorney practice into one of the most respected legal institutions in the region. We handle complex matters with the precision of seasoned litigators and the personal care of trusted advisors.
           </p>
           <p class="about-body reveal reveal-delay-3">
             From boardroom disputes to courtroom battles, we bring strategic clarity and unyielding advocacy to every case — always with our clients' best interests at the forefront.
@@ -188,14 +180,12 @@
 
   <hr class="divider" />
 
-  <!-- ═══════════════════════════════════════════════════════
-       PRACTICE AREAS
-  ═══════════════════════════════════════════════════════════ -->
+  <!-- PRACTICE AREAS -->
   <section id="practice" aria-labelledby="practice-heading">
     <div class="container">
       <div class="practice-header">
         <div>
-          <div class="section-label reveal">What We Do</div>
+          <div class="section-eyebrow reveal">What We Do</div>
           <h2 id="practice-heading" class="practice-title reveal reveal-delay-1">
             Areas of <em>Practice</em>
           </h2>
@@ -245,317 +235,213 @@
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════════════════
-       TEAM
-  ═══════════════════════════════════════════════════════════ -->
+  <!-- TEAM -->
   <section id="team" aria-labelledby="team-heading">
     <div class="container">
       <div class="team-header reveal">
-        <div class="section-label" style="justify-content:center;">Our People</div>
-        <h2 id="team-heading" class="team-title">
-          Meet the <em>Attorneys</em>
-        </h2>
+        <div class="section-eyebrow section-eyebrow--center">Our People</div>
+        <h2 id="team-heading" class="team-title">Meet the <em>Attorneys</em></h2>
         <p class="team-sub">Exceptional legal minds committed to your success.</p>
       </div>
 
-      <!-- Owner / Managing Partner -->
       <div class="team-section-label reveal">Founder</div>
-      <div class="owner-card reveal">
-        <div class="owner-photo">
-          <div class="owner-photo-placeholder">
-            <div class="avatar-circle xlg" aria-hidden="true" style="width:75%">
-              <img src="assets/images/MA_Khalque_Profile.jpeg" alt="M. A. Khaleque" style="width:100%;height:100%;object-fit:cover;" />
-              <!--
+      <div class="founder-card reveal">
+        <div class="founder-photo">
+          <!-- Fallback handled in script.js via data-fallback, not an inline onerror -->
+          <img src="assets/images/MA_Khalque_Profile.jpeg"
+               alt="M. A. Khaleque, Founder and Principal Advocate"
+               data-fallback=".founder-photo-placeholder" />
+          <div class="founder-photo-placeholder" style="display:none;">
+            <div class="avatar-circle lg" aria-hidden="true">
               <svg width="90" height="90" viewBox="0 0 90 90" fill="var(--ivory)">
                 <circle cx="45" cy="32" r="20"/>
                 <path d="M10 80c0-19.33 15.67-35 35-35s35 15.67 35 35"/>
               </svg>
-              -->
             </div>
           </div>
-          <div class="owner-photo-badge">Founder</div>
+          <div class="founder-photo-badge">Founder</div>
         </div>
-        <div class="owner-info">
-          <h3 class="owner-name">M. A. Khaleque</h3>
-          <p class="owner-role">Founder · 20XX</p>
-          <p class="owner-bio">
+        <div class="founder-info">
+          <h3 class="founder-name">M. A. Khaleque</h3>
+          <p class="founder-role">Founder &amp; Principal Advocate</p>
+          <p class="founder-bio">
             With decades at the bar, M. A. Khaleque is renowned for his courtroom mastery and strategic acuity in high-stakes corporate litigation. He founded this firm with a singular mission: deliver justice without compromise. He has been recognized among the leading legal practitioners in Bangladesh for his trailblazing work in commercial and civil disputes.
           </p>
-          <div class="owner-credentials">
-            <span class="cred-tag">Yale Law, J.D. 1983</span>
-            <span class="cred-tag">Federal Clerkship, SDNY</span>
-            <span class="cred-tag">NY Bar · DC Bar</span>
-            <span class="cred-tag">Best Lawyers in America</span>
-            <span class="cred-tag">Super Lawyers 2010–2024</span>
+          <div class="founder-credentials">
+            <span class="cred-tag">Supreme Court Bar</span>
+            <span class="cred-tag">Civil Litigation</span>
+            <span class="cred-tag">Corporate Law</span>
+            <span class="cred-tag">37+ Years Experience</span>
           </div>
           <div class="social-links" aria-label="M. A. Khaleque's profiles">
             <a href="#" class="social-link" aria-label="LinkedIn">in</a>
-            <a href="#" class="social-link" aria-label="Email">✉</a>
+            <a href="mailto:makreliance@gmail.com" class="social-link" aria-label="Email">✉</a>
           </div>
         </div>
       </div>
 
-      <!-- Associates -->
       <div class="team-section-label reveal" style="margin-top:3rem;">Associates &amp; Of Counsel</div>
       <div class="employee-grid">
-
         <div class="emp-card reveal">
           <div class="emp-photo">
             <div class="avatar-circle sm" aria-hidden="true">
-              <svg width="60" height="60" viewBox="0 0 90 90" fill="var(--ivory)">
-                <circle cx="45" cy="32" r="20"/>
-                <path d="M10 80c0-19.33 15.67-35 35-35s35 15.67 35 35"/>
-              </svg>
+              <svg width="60" height="60" viewBox="0 0 90 90" fill="var(--ivory)"><circle cx="45" cy="32" r="20"/><path d="M10 80c0-19.33 15.67-35 35-35s35 15.67 35 35"/></svg>
             </div>
             <div class="emp-photo-overlay"></div>
           </div>
           <div class="emp-info">
             <h3 class="emp-name">Margaret L. Chen</h3>
             <div class="emp-role">Senior Associate</div>
-            <p class="emp-spec">Corporate M&amp;A · Securities · Regulatory compliance for Fortune 500 clients across three continents.</p>
+            <p class="emp-spec">Corporate M&amp;A · Securities · Regulatory compliance for Fortune 500 clients.</p>
           </div>
         </div>
-
         <div class="emp-card reveal reveal-delay-1">
           <div class="emp-photo">
             <div class="avatar-circle sm" aria-hidden="true">
-              <svg width="60" height="60" viewBox="0 0 90 90" fill="var(--ivory)">
-                <circle cx="45" cy="32" r="20"/>
-                <path d="M10 80c0-19.33 15.67-35 35-35s35 15.67 35 35"/>
-              </svg>
+              <svg width="60" height="60" viewBox="0 0 90 90" fill="var(--ivory)"><circle cx="45" cy="32" r="20"/><path d="M10 80c0-19.33 15.67-35 35-35s35 15.67 35 35"/></svg>
             </div>
             <div class="emp-photo-overlay"></div>
           </div>
           <div class="emp-info">
             <h3 class="emp-name">Daniel A. Torres</h3>
             <div class="emp-role">Senior Associate</div>
-            <p class="emp-spec">Civil Litigation · Personal Injury · Trial attorney with a 94% verdict win rate across 200+ jury trials.</p>
+            <p class="emp-spec">Civil Litigation · Personal Injury · 94% verdict win rate across 200+ jury trials.</p>
           </div>
         </div>
-
         <div class="emp-card reveal reveal-delay-2">
           <div class="emp-photo">
             <div class="avatar-circle sm" aria-hidden="true">
-              <svg width="60" height="60" viewBox="0 0 90 90" fill="var(--ivory)">
-                <circle cx="45" cy="32" r="20"/>
-                <path d="M10 80c0-19.33 15.67-35 35-35s35 15.67 35 35"/>
-              </svg>
+              <svg width="60" height="60" viewBox="0 0 90 90" fill="var(--ivory)"><circle cx="45" cy="32" r="20"/><path d="M10 80c0-19.33 15.67-35 35-35s35 15.67 35 35"/></svg>
             </div>
             <div class="emp-photo-overlay"></div>
           </div>
           <div class="emp-info">
             <h3 class="emp-name">Sophia R. Nakamura</h3>
             <div class="emp-role">Associate</div>
-            <p class="emp-spec">Real Estate · Estate Planning · Trusted advisor for high-net-worth individuals and family offices.</p>
+            <p class="emp-spec">Real Estate · Estate Planning · Trusted advisor for high-net-worth individuals.</p>
           </div>
         </div>
-
         <div class="emp-card reveal reveal-delay-3">
           <div class="emp-photo">
             <div class="avatar-circle sm" aria-hidden="true">
-              <svg width="60" height="60" viewBox="0 0 90 90" fill="var(--ivory)">
-                <circle cx="45" cy="32" r="20"/>
-                <path d="M10 80c0-19.33 15.67-35 35-35s35 15.67 35 35"/>
-              </svg>
+              <svg width="60" height="60" viewBox="0 0 90 90" fill="var(--ivory)"><circle cx="45" cy="32" r="20"/><path d="M10 80c0-19.33 15.67-35 35-35s35 15.67 35 35"/></svg>
             </div>
             <div class="emp-photo-overlay"></div>
           </div>
           <div class="emp-info">
             <h3 class="emp-name">Marcus J. Webb</h3>
             <div class="emp-role">Of Counsel</div>
-            <p class="emp-spec">Employment Law · Labor Relations · Former NLRB attorney bringing regulatory depth to every engagement.</p>
+            <p class="emp-spec">Employment Law · Labor Relations · Former regulatory attorney.</p>
           </div>
         </div>
-
         <div class="emp-card reveal">
           <div class="emp-photo">
             <div class="avatar-circle sm" aria-hidden="true">
-              <svg width="60" height="60" viewBox="0 0 90 90" fill="var(--ivory)">
-                <circle cx="45" cy="32" r="20"/>
-                <path d="M10 80c0-19.33 15.67-35 35-35s35 15.67 35 35"/>
-              </svg>
+              <svg width="60" height="60" viewBox="0 0 90 90" fill="var(--ivory)"><circle cx="45" cy="32" r="20"/><path d="M10 80c0-19.33 15.67-35 35-35s35 15.67 35 35"/></svg>
             </div>
             <div class="emp-photo-overlay"></div>
           </div>
           <div class="emp-info">
             <h3 class="emp-name">Priya S. Mehta</h3>
             <div class="emp-role">Associate</div>
-            <p class="emp-spec">Intellectual Property · Technology · Protecting innovation for startups to enterprise clients.</p>
+            <p class="emp-spec">Intellectual Property · Technology · Protecting innovation for startups to enterprise.</p>
           </div>
         </div>
-
         <div class="emp-card reveal reveal-delay-1">
           <div class="emp-photo">
             <div class="avatar-circle sm" aria-hidden="true">
-              <svg width="60" height="60" viewBox="0 0 90 90" fill="var(--ivory)">
-                <circle cx="45" cy="32" r="20"/>
-                <path d="M10 80c0-19.33 15.67-35 35-35s35 15.67 35 35"/>
-              </svg>
+              <svg width="60" height="60" viewBox="0 0 90 90" fill="var(--ivory)"><circle cx="45" cy="32" r="20"/><path d="M10 80c0-19.33 15.67-35 35-35s35 15.67 35 35"/></svg>
             </div>
             <div class="emp-photo-overlay"></div>
           </div>
           <div class="emp-info">
             <h3 class="emp-name">Kevin O. Adeyemi</h3>
             <div class="emp-role">Associate</div>
-            <p class="emp-spec">Criminal Defense · White-Collar · Vigorous defense for individuals and executives facing federal charges.</p>
+            <p class="emp-spec">Criminal Defense · White-Collar · Vigorous defense for individuals and executives.</p>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════════════════
-       TESTIMONIALS
-  ═══════════════════════════════════════════════════════════ -->
+  <!-- TESTIMONIALS -->
   <section id="testimonials" aria-labelledby="testi-heading">
     <div class="testi-header container">
-      <div class="section-label reveal" style="justify-content:center;">Client Voices</div>
+      <div class="section-eyebrow section-eyebrow--center reveal">Client Voices</div>
       <h2 id="testi-heading" class="testi-title reveal reveal-delay-1">What Our <em>Clients</em> Say</h2>
     </div>
-    <div class="testi-track-wrap" aria-label="Client testimonials carousel">
+    <div class="testi-track-wrap" aria-label="Client testimonials">
       <div class="testi-track" role="list">
-        <!-- Set 1 -->
         <div class="testi-card" role="listitem">
-          <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <div class="testi-stars" aria-label="5 stars">★★★★★</div>
           <blockquote class="testi-quote">"James and his team navigated our $240M acquisition with precision I've never seen from any firm. They are, simply put, the best."</blockquote>
           <div class="testi-author">
             <div class="testi-avatar" aria-hidden="true">RK</div>
-            <div>
-              <div class="testi-name">Robert Kessler</div>
-              <div class="testi-detail">CEO, Kessler Capital Group</div>
-            </div>
+            <div><div class="testi-name">Robert Kessler</div><div class="testi-detail">CEO, Kessler Capital Group</div></div>
           </div>
         </div>
         <div class="testi-card" role="listitem">
-          <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote class="testi-quote">"After my accident, I felt powerless. Daniel Torres gave me my life back and won a settlement I never thought possible. Truly life-changing."</blockquote>
+          <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote class="testi-quote">"After my accident, I felt powerless. Daniel Torres gave me my life back and won a settlement I never thought possible."</blockquote>
           <div class="testi-author">
             <div class="testi-avatar" aria-hidden="true">LM</div>
-            <div>
-              <div class="testi-name">Linda Morrison</div>
-              <div class="testi-detail">Personal Injury Client</div>
-            </div>
+            <div><div class="testi-name">Linda Morrison</div><div class="testi-detail">Personal Injury Client</div></div>
           </div>
         </div>
         <div class="testi-card" role="listitem">
-          <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <div class="testi-stars" aria-label="5 stars">★★★★★</div>
           <blockquote class="testi-quote">"Sophia handled our estate plan with care and expertise that put our entire family at ease. A rare combination of warmth and brilliance."</blockquote>
           <div class="testi-author">
-            <div class="testi-avatar" aria-hidden="true">DH</div>
-            <div>
-              <div class="testi-name">David &amp; Helen Chao</div>
-              <div class="testi-detail">Estate Planning Clients</div>
-            </div>
+            <div class="testi-avatar" aria-hidden="true">DC</div>
+            <div><div class="testi-name">David &amp; Helen Chao</div><div class="testi-detail">Estate Planning Clients</div></div>
           </div>
         </div>
         <div class="testi-card" role="listitem">
-          <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote class="testi-quote">"When the NLRB came knocking, Marcus Webb knew exactly what to do. Resolved in our favor with minimal disruption. Absolutely indispensable counsel."</blockquote>
+          <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote class="testi-quote">"When the NLRB came knocking, Marcus Webb knew exactly what to do. Resolved in our favor with minimal disruption."</blockquote>
           <div class="testi-author">
             <div class="testi-avatar" aria-hidden="true">AM</div>
-            <div>
-              <div class="testi-name">Angela Merritt</div>
-              <div class="testi-detail">VP HR, Merritt Industries</div>
-            </div>
+            <div><div class="testi-name">Angela Merritt</div><div class="testi-detail">VP HR, Merritt Industries</div></div>
           </div>
         </div>
         <div class="testi-card" role="listitem">
-          <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <div class="testi-stars" aria-label="5 stars">★★★★★</div>
           <blockquote class="testi-quote">"Priya's IP strategy protected our core technology at a critical juncture. She's more than a lawyer — she's a true business partner."</blockquote>
           <div class="testi-author">
             <div class="testi-avatar" aria-hidden="true">JN</div>
-            <div>
-              <div class="testi-name">James Nguyen</div>
-              <div class="testi-detail">CTO, NexGen AI</div>
-            </div>
+            <div><div class="testi-name">James Nguyen</div><div class="testi-detail">CTO, NexGen AI</div></div>
           </div>
         </div>
-        <!-- Duplicate set for seamless loop -->
-        <div class="testi-card" aria-hidden="true">
-          <div class="testi-stars">★★★★★</div>
-          <blockquote class="testi-quote">"James and his team navigated our $240M acquisition with precision I've never seen from any firm. They are, simply put, the best."</blockquote>
-          <div class="testi-author">
-            <div class="testi-avatar">RK</div>
-            <div>
-              <div class="testi-name">Robert Kessler</div>
-              <div class="testi-detail">CEO, Kessler Capital Group</div>
-            </div>
-          </div>
-        </div>
-        <div class="testi-card" aria-hidden="true">
-          <div class="testi-stars">★★★★★</div>
-          <blockquote class="testi-quote">"After my accident, I felt powerless. Daniel Torres gave me my life back and won a settlement I never thought possible. Truly life-changing."</blockquote>
-          <div class="testi-author">
-            <div class="testi-avatar">LM</div>
-            <div>
-              <div class="testi-name">Linda Morrison</div>
-              <div class="testi-detail">Personal Injury Client</div>
-            </div>
-          </div>
-        </div>
-        <div class="testi-card" aria-hidden="true">
-          <div class="testi-stars">★★★★★</div>
-          <blockquote class="testi-quote">"Sophia handled our estate plan with care and expertise that put our entire family at ease. A rare combination of warmth and brilliance."</blockquote>
-          <div class="testi-author">
-            <div class="testi-avatar">DH</div>
-            <div>
-              <div class="testi-name">David &amp; Helen Chao</div>
-              <div class="testi-detail">Estate Planning Clients</div>
-            </div>
-          </div>
-        </div>
-        <div class="testi-card" aria-hidden="true">
-          <div class="testi-stars">★★★★★</div>
-          <blockquote class="testi-quote">"When the NLRB came knocking, Marcus Webb knew exactly what to do. Resolved in our favor with minimal disruption. Absolutely indispensable counsel."</blockquote>
-          <div class="testi-author">
-            <div class="testi-avatar">AM</div>
-            <div>
-              <div class="testi-name">Angela Merritt</div>
-              <div class="testi-detail">VP HR, Merritt Industries</div>
-            </div>
-          </div>
-        </div>
-        <div class="testi-card" aria-hidden="true">
-          <div class="testi-stars">★★★★★</div>
-          <blockquote class="testi-quote">"Priya's IP strategy protected our core technology at a critical juncture. She's more than a lawyer — she's a true business partner."</blockquote>
-          <div class="testi-author">
-            <div class="testi-avatar">JN</div>
-            <div>
-              <div class="testi-name">James Nguyen</div>
-              <div class="testi-detail">CTO, NexGen AI</div>
-            </div>
-          </div>
-        </div>
+        <!-- Duplicate for seamless marquee loop -->
+        <div class="testi-card" aria-hidden="true"><div class="testi-stars">★★★★★</div><blockquote class="testi-quote">"James and his team navigated our $240M acquisition with precision I've never seen from any firm. They are, simply put, the best."</blockquote><div class="testi-author"><div class="testi-avatar">RK</div><div><div class="testi-name">Robert Kessler</div><div class="testi-detail">CEO, Kessler Capital Group</div></div></div></div>
+        <div class="testi-card" aria-hidden="true"><div class="testi-stars">★★★★★</div><blockquote class="testi-quote">"After my accident, I felt powerless. Daniel Torres gave me my life back and won a settlement I never thought possible."</blockquote><div class="testi-author"><div class="testi-avatar">LM</div><div><div class="testi-name">Linda Morrison</div><div class="testi-detail">Personal Injury Client</div></div></div></div>
+        <div class="testi-card" aria-hidden="true"><div class="testi-stars">★★★★★</div><blockquote class="testi-quote">"Sophia handled our estate plan with care and expertise that put our entire family at ease."</blockquote><div class="testi-author"><div class="testi-avatar">DC</div><div><div class="testi-name">David &amp; Helen Chao</div><div class="testi-detail">Estate Planning Clients</div></div></div></div>
+        <div class="testi-card" aria-hidden="true"><div class="testi-stars">★★★★★</div><blockquote class="testi-quote">"When the NLRB came knocking, Marcus Webb knew exactly what to do. Resolved in our favor with minimal disruption."</blockquote><div class="testi-author"><div class="testi-avatar">AM</div><div><div class="testi-name">Angela Merritt</div><div class="testi-detail">VP HR, Merritt Industries</div></div></div></div>
+        <div class="testi-card" aria-hidden="true"><div class="testi-stars">★★★★★</div><blockquote class="testi-quote">"Priya's IP strategy protected our core technology at a critical juncture. She's more than a lawyer — she's a true business partner."</blockquote><div class="testi-author"><div class="testi-avatar">JN</div><div><div class="testi-name">James Nguyen</div><div class="testi-detail">CTO, NexGen AI</div></div></div></div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════════════════
-       CTA BANNER
-  ═══════════════════════════════════════════════════════════ -->
-  <section id="cta-banner" aria-label="Consultation call to action">
+  <!-- CTA BANNER -->
+  <section id="cta-banner" aria-label="Free consultation">
     <div class="container cta-inner">
       <div class="cta-text">
-        <div class="label">Ready to move forward?</div>
+        <div class="cta-label">Ready to move forward?</div>
         <h2>Your first consultation is <em>always free.</em></h2>
       </div>
-      <a href="#contact" class="btn-dark">
+      <a href="#contact" class="btn btn-dark">
         Book a Consultation
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════════════════
-       CONTACT
-  ═══════════════════════════════════════════════════════════ -->
+  <!-- CONTACT -->
   <section id="contact" aria-labelledby="contact-heading">
     <div class="container">
       <div class="contact-grid">
-
         <div>
-          <div class="section-label reveal">Get in Touch</div>
+          <div class="section-eyebrow reveal">Get in Touch</div>
           <h2 id="contact-heading" class="contact-info-title reveal reveal-delay-1">
             Let's Talk<br />About Your <em>Case</em>
           </h2>
@@ -591,13 +477,17 @@
               <div class="contact-detail-icon" aria-hidden="true">🕐</div>
               <div>
                 <div class="contact-detail-label">Hours</div>
-                <div class="contact-detail-value">Sun – Thu 9:00 AM – 5:00 PM<br /><span class="contact-hours-note">Emergency line available 24/7</span></div>
+                <div class="contact-detail-value">
+                  Sun – Thu 9:00 AM – 5:00 PM<br />
+                  <span class="contact-hours-note">Emergency line available 24/7</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <form class="contact-form reveal" aria-label="Contact form" onsubmit="handleSubmit(event)">
+        <!-- data-form="contact" — JS binds submit, no onsubmit attribute -->
+        <form class="contact-form reveal" data-form="contact" aria-label="Contact form" novalidate>
           <div class="form-row">
             <div class="field">
               <label for="fname">First Name</label>
@@ -635,20 +525,19 @@
             <label for="message">Brief Description of Your Matter</label>
             <textarea id="message" name="message" placeholder="Please describe your legal matter in a few sentences…" required></textarea>
           </div>
-          <button type="submit" class="form-submit">
+          <button type="submit" class="btn btn-primary form-submit" data-submit>
             Send Message
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
           </button>
-          <p id="form-success" style="display:none;font-size:0.9rem;color:var(--gold);margin-top:0.5rem;">✓ Thank you — we'll be in touch within 24 hours.</p>
+          <div id="form-success" class="status-msg status-msg--success" style="display:none;margin-top:0.5rem;">
+            ✓ Thank you — we'll be in touch within 24 hours.
+          </div>
         </form>
-
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════════════════
-       FOOTER
-  ═══════════════════════════════════════════════════════════ -->
+  <!-- FOOTER -->
   <footer id="footer" role="contentinfo">
     <div class="container">
       <div class="footer-main">
@@ -663,6 +552,7 @@
             <a href="#practice">Practice Areas</a>
             <a href="#team">Our Team</a>
             <a href="#testimonials">Client Results</a>
+            <a href="documents.html">Documents</a>
             <a href="#contact">Contact Us</a>
           </nav>
         </div>
@@ -682,8 +572,8 @@
             <a href="tel:+8801712032703">+88 01712-032703</a>
             <a href="tel:+8801612034703">+88 01612-034703</a>
             <a href="mailto:makreliance@gmail.com">makreliance@gmail.com</a>
-            <a href="#contact">Room #207, Supreme Court Bar Association, Shahbagh, Dhaka-1000</a>
-            <a href="#contact">Office Address</a>
+            <a href="#contact">Room #207, Supreme Court Bar Association</a>
+            <a href="#contact">Shahbagh, Dhaka-1000</a>
           </div>
         </div>
       </div>
@@ -698,7 +588,6 @@
     </div>
   </footer>
 
-  <!-- JavaScript -->
   <script src="assets/js/script.js"></script>
 </body>
 </html>

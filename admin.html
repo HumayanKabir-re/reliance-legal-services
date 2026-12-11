@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin | Reliance Legal Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    body { background: var(--coal); }
+    #login-screen { display: none; }
+    #app-screen   { display: none; }
+  </style>
+</head>
+<body class="admin-body">
+
+<!-- ═══ LOGIN ═══════════════════════════════════════════════════ -->
+<div id="login-screen" class="admin-login">
+  <div class="admin-login-card">
+    <div style="font-family:var(--font-serif);font-size:var(--fs-lg);font-weight:600;color:var(--gold);margin-bottom:1.25rem;">
+      Reliance <span style="color:var(--ivory)">Legal</span> Services
+    </div>
+    <h1 class="admin-login-title">Admin</h1>
+    <p class="admin-login-sub">Sign in to manage documents and orders.</p>
+
+    <form id="login-form" novalidate>
+      <div class="field" style="margin-bottom:1.15rem;">
+        <label class="field-label" for="admin-password">Password</label>
+        <input type="password" id="admin-password" class="field-input" autocomplete="current-password" required />
+      </div>
+      <div id="login-error" style="font-size:var(--fs-2xs);color:var(--error);min-height:1.2em;margin-bottom:0.75rem;"></div>
+      <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+    </form>
+
+    <div class="status-msg status-msg--warning" style="margin-top:1.5rem;">
+      <div>Demo password is <code>123456</code>. This gate is client-side and protects nothing —
+      see <code>ARCHITECTURE.md</code> for the real auth model.</div>
+    </div>
+    <p style="margin-top:1rem;"><a href="index.html" style="font-size:var(--fs-sm);color:var(--warm);">← Back to site</a></p>
+  </div>
+</div>
+
+<!-- ═══ APP ═════════════════════════════════════════════════════ -->
+<div id="app-screen">
+
+  <nav class="admin-nav">
+    <div class="container admin-nav-inner">
+      <div class="admin-nav-brand">RLS <span>Admin</span></div>
+      <div class="admin-nav-actions">
+        <a href="documents.html" target="_blank" class="btn btn-outline btn-sm">View store</a>
+        <button id="btn-logout" class="btn btn-danger btn-sm">Sign out</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-label">Manage</div>
+      <button class="admin-sidebar-link is-active" data-section="dashboard">📊 Dashboard</button>
+      <button class="admin-sidebar-link" data-section="documents">📄 Documents</button>
+      <button class="admin-sidebar-link" data-section="orders">💳 Orders</button>
+      <div class="admin-sidebar-label">Configure</div>
+      <button class="admin-sidebar-link" data-section="settings">⚙ Settings</button>
+      <button class="admin-sidebar-link" data-section="guide">📖 Guide</button>
+    </aside>
+
+    <main class="admin-content">
+      <div id="mode-banner" style="margin-bottom:1.75rem;"></div>
+
+      <!-- DASHBOARD -->
+      <section id="section-dashboard" class="admin-section is-active">
+        <h2 class="admin-section-title">Dashboard</h2>
+        <p class="admin-section-sub">Store overview.</p>
+
+        <div class="admin-stats">
+          <div class="admin-stat-card"><div class="admin-stat-num" id="stat-docs">—</div><div class="admin-stat-label">Documents</div></div>
+          <div class="admin-stat-card"><div class="admin-stat-num" id="stat-live">—</div><div class="admin-stat-label">Live</div></div>
+          <div class="admin-stat-card" style="border-color:rgba(106,165,219,0.3);"><div class="admin-stat-num" id="stat-waiting" style="color:var(--info);">—</div><div class="admin-stat-label">Awaiting check</div></div>
+          <div class="admin-stat-card" style="border-color:rgba(88,185,138,0.3);"><div class="admin-stat-num" id="stat-revenue" style="color:var(--success);">—</div><div class="admin-stat-label">Revenue</div></div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-head"><span class="admin-card-title">Recent orders</span></div>
+          <div class="table-scroll">
+            <table class="admin-table">
+              <thead><tr><th>Ref</th><th>Document</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th></tr></thead>
+              <tbody id="recent-orders-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOCUMENTS -->
+      <section id="section-documents" class="admin-section">
+        <div class="admin-panel-header">
+          <div>
+            <h2 class="admin-section-title">Documents</h2>
+            <p class="admin-section-sub" style="margin-bottom:0;">Upload a file or link to one. Both are required before a document can go live.</p>
+          </div>
+          <button id="btn-add-doc" class="btn btn-primary">+ Add document</button>
+        </div>
+        <div id="docs-list"></div>
+      </section>
+
+      <!-- ORDERS -->
+      <section id="section-orders" class="admin-section">
+        <h2 class="admin-section-title">Orders</h2>
+        <p class="admin-section-sub">Verify bKash transactions and grant access.</p>
+        <div class="admin-card">
+          <div class="table-scroll">
+            <table class="admin-table">
+              <thead><tr><th>Ref</th><th>Document</th><th>Amount</th><th>Method</th><th>TrxID / Sender</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="orders-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="status-msg status-msg--info" style="margin-top:1.5rem;">
+          <div><strong>Before approving:</strong> open your bKash merchant app and confirm the TrxID, the amount, and the sender number all match. Approving grants immediate, permanent download access.</div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="section-settings" class="admin-section">
+        <h2 class="admin-section-title">Settings</h2>
+        <p class="admin-section-sub">Payment channels and contact details used across the store.</p>
+
+        <form id="settings-form" style="max-width:620px;">
+          <div class="admin-card" style="padding:1.5rem;margin-bottom:1.25rem;">
+            <div class="admin-form-section-title" style="margin-top:0;padding-top:0;border-top:none;">Contact &amp; payment</div>
+            <div class="admin-form-grid">
+              <div class="field field-full">
+                <label class="field-label" for="set-merchant">bKash merchant number</label>
+                <input type="text" id="set-merchant" class="field-input" placeholder="+880 1XXX-XXXXXX" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="set-whatsapp">WhatsApp link</label>
+                <input type="url" id="set-whatsapp" class="field-input" placeholder="https://wa.me/880…" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="set-email">Contact email</label>
+                <input type="email" id="set-email" class="field-input" />
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card" style="padding:1.5rem;margin-bottom:1.25rem;">
+            <div class="admin-form-section-title" style="margin-top:0;padding-top:0;border-top:none;">Payment methods</div>
+            <div class="stack gap-sm">
+              <label style="display:flex;align-items:center;gap:0.7rem;font-size:var(--fs-sm);color:var(--warm);cursor:pointer;">
+                <input type="checkbox" id="set-m-bkash" style="width:auto;" /> bKash — buyer pays and submits a TrxID for verification
+              </label>
+              <label style="display:flex;align-items:center;gap:0.7rem;font-size:var(--fs-sm);color:var(--warm);cursor:pointer;">
+                <input type="checkbox" id="set-m-cash" style="width:auto;" /> Cash — buyer pays at the chamber, you release the file
+              </label>
+              <label style="display:flex;align-items:center;gap:0.7rem;font-size:var(--fs-sm);color:var(--warm);cursor:pointer;">
+                <input type="checkbox" id="set-m-test" style="width:auto;" /> Test payment — instant simulated success, for checking the flow
+              </label>
+            </div>
+            <div class="status-msg status-msg--warning" style="margin-top:1.15rem;">
+              <div>Turn <strong>Test payment</strong> off before the store goes public. It grants access with no money changing hands.</div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Save settings</button>
+        </form>
+      </section>
+
+      <!-- GUIDE -->
+      <section id="section-guide" class="admin-section">
+        <h2 class="admin-section-title">Guide</h2>
+        <p class="admin-section-sub">How the store works today, and what changes when the bKash API lands.</p>
+
+        <div class="stack gap-md" style="max-width:720px;">
+          <div class="guide-card">
+            <h3><span class="guide-num">1</span> Add a document</h3>
+            <p>Documents → Add document. Attach a PDF/DOCX or paste an external link, set the price, and publish. A document with no file attached cannot be saved.</p>
+          </div>
+          <div class="guide-card">
+            <h3><span class="guide-num">2</span> Test the flow</h3>
+            <p>Open the store, pick a document, and choose <strong>Test payment</strong>. It simulates a successful transaction end to end so you can confirm the purchase and download work before real money is involved.</p>
+          </div>
+          <div class="guide-card">
+            <h3><span class="guide-num">3</span> Take a real payment</h3>
+            <p>The buyer pays via bKash and submits their TrxID and sender number. The order appears here under Orders as <em>Verify</em>. Check it against your merchant app, then Approve — access is granted instantly and automatically.</p>
+          </div>
+          <div class="guide-card" style="border-color:rgba(232,168,56,0.3);">
+            <h3 style="color:var(--warning);">⚠ Current limitations</h3>
+            <ul>
+              <li>Data is stored in this browser only — it is not shared with visitors or across devices.</li>
+              <li>The password gate is cosmetic. Anyone can read the page source.</li>
+              <li>Uploaded files sit in this browser's IndexedDB, not on a server.</li>
+            </ul>
+            <p style="margin-top:0.75rem;">All three are solved by deploying the backend. Read <code>ARCHITECTURE.md</code> for the full plan.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ═══ DOCUMENT FORM MODAL ═════════════════════════════════════ -->
+<div class="modal-overlay" id="doc-form-modal" role="dialog" aria-modal="true" aria-labelledby="doc-form-title">
+  <div class="modal" style="max-width:640px;">
+    <div class="modal-header">
+      <span class="modal-title" id="doc-form-title">Add document</span>
+      <button type="button" class="modal-close-x" data-close-modal aria-label="Close">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <form id="doc-form" novalidate>
+        <input type="hidden" id="df-id" />
+
+        <div class="admin-form-grid">
+          <div class="field field-full">
+            <label class="field-label" for="df-title">Title <span class="required-star">*</span></label>
+            <input type="text" id="df-title" class="field-input" placeholder="Business Service Agreement" />
+          </div>
+          <div class="field field-full">
+            <label class="field-label" for="df-description">Description</label>
+            <textarea id="df-description" class="field-textarea" style="min-height:80px;" placeholder="What this document covers and who it is for."></textarea>
+          </div>
+          <div class="field">
+            <label class="field-label" for="df-category">Category</label>
+            <select id="df-category" class="field-select"></select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="df-price">Price (BDT) <span class="required-star">*</span></label>
+            <input type="number" id="df-price" class="field-input" placeholder="1500" min="0" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="df-pages">Pages</label>
+            <input type="number" id="df-pages" class="field-input" placeholder="12" min="1" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="df-language">Language</label>
+            <input type="text" id="df-language" class="field-input" placeholder="English" />
+          </div>
+        </div>
+
+        <div class="admin-form-section-title">File <span class="required-star">*</span></div>
+
+        <div id="source-toggle" class="segmented" style="margin-bottom:1rem;">
+          <button type="button" data-source="upload" class="is-active">Upload file</button>
+          <button type="button" data-source="url">External link</button>
+        </div>
+
+        <div class="field" id="source-upload">
+          <div class="dropzone" id="dropzone">
+            <div id="dropzone-content"></div>
+          </div>
+          <input type="file" id="df-file" accept=".pdf,.docx,.doc" style="display:none;" />
+        </div>
+
+        <div class="field" id="source-url" style="display:none;">
+          <label class="field-label" for="df-url">
+            Download link
+            <span class="hint">Google Drive, Dropbox, or any https:// URL</span>
+          </label>
+          <input type="url" id="df-url" class="field-input" placeholder="https://drive.google.com/file/d/…" />
+        </div>
+
+        <div class="admin-form-section-title">Visibility</div>
+        <label style="display:flex;align-items:center;gap:0.7rem;font-size:var(--fs-sm);color:var(--warm);cursor:pointer;">
+          <input type="checkbox" id="df-published" style="width:auto;" checked />
+          Publish to the store immediately
+        </label>
+      </form>
+    </div>
+
+    <!-- Real footer bar: separated from the body, right-aligned, both real buttons -->
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+      <button type="submit" form="doc-form" id="btn-save-doc" class="btn btn-primary">Save document</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

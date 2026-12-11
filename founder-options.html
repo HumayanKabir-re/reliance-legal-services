@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Founder Card — Options | Reliance Legal Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .opt-wrap   { padding: 3rem 0 5rem; }
+    .opt-block  { margin-bottom: 4.5rem; }
+    .opt-head   { display:flex; align-items:baseline; gap:1rem; margin-bottom:0.5rem; flex-wrap:wrap; }
+    .opt-num    { font-family:var(--font-serif); font-size:2rem; color:var(--gold); line-height:1; }
+    .opt-name   { font-family:var(--font-serif); font-size:var(--fs-xl); }
+    .opt-note   { font-size:var(--fs-sm); color:var(--warm); max-width:640px; margin-bottom:1.5rem; line-height:1.7; }
+    .opt-tag    { font-size:var(--fs-2xs); letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
+
+    /* ── B: Portrait-left, stacked rule (previous version) ── */
+    .fb { display:grid; grid-template-columns:280px 1fr; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:var(--panel); }
+    .fb-photo { background:var(--surface); background-image:linear-gradient(160deg,var(--surface),rgba(200,169,110,0.06)); min-height:340px; position:relative; display:flex; align-items:center; justify-content:center; }
+    .fb-photo img { width:100%; height:100%; object-fit:cover; object-position:top center; }
+    .fb-badge { position:absolute; top:1.15rem; left:1.15rem; background:var(--gold); color:var(--ink); font-size:var(--fs-2xs); font-weight:700; letter-spacing:0.15em; text-transform:uppercase; padding:0.35rem 0.8rem; border-radius:2px; }
+    .fb-info { padding:2.25rem; display:flex; flex-direction:column; justify-content:center; }
+
+    /* ── C: Centred plaque ── */
+    .fc { border:1px solid var(--border); border-radius:var(--radius); background:var(--panel); padding:3rem 2rem; text-align:center; position:relative; overflow:hidden; }
+    .fc::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 60% 50% at 50% 0%, rgba(200,169,110,0.07), transparent 70%); pointer-events:none; }
+    .fc-photo { width:150px; height:150px; border-radius:50%; overflow:hidden; margin:0 auto 1.5rem; border:2px solid var(--gold-dk); position:relative; z-index:1; }
+    .fc-photo img { width:100%; height:100%; object-fit:cover; object-position:top center; }
+    .fc-rule { width:48px; height:1px; background:var(--gold); margin:1.15rem auto; }
+    .fc-bio { max-width:600px; margin:0 auto 1.5rem; }
+
+    /* ── D: Full-bleed portrait, overlay caption ── */
+    .fd { position:relative; border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); min-height:440px; display:flex; align-items:flex-end; }
+    .fd-img { position:absolute; inset:0; }
+    .fd-img img { width:100%; height:100%; object-fit:cover; object-position:top center; }
+    .fd-fade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(14,14,14,0.15) 0%, rgba(14,14,14,0.55) 45%, rgba(14,14,14,0.97) 100%); }
+    .fd-body { position:relative; padding:2.5rem; max-width:640px; }
+
+    /* ── E: Letterhead / masthead ── */
+    .fe { border:1px solid var(--border); border-radius:var(--radius); background:var(--panel); overflow:hidden; }
+    .fe-top { display:flex; align-items:center; gap:1.5rem; padding:1.75rem 2rem; border-bottom:1px solid var(--border); background:var(--coal); flex-wrap:wrap; }
+    .fe-avatar { width:78px; height:78px; border-radius:50%; overflow:hidden; border:1px solid var(--gold-dk); flex-shrink:0; }
+    .fe-avatar img { width:100%; height:100%; object-fit:cover; object-position:top center; }
+    .fe-cols { display:grid; grid-template-columns:1.6fr 1fr; }
+    .fe-main { padding:2rem; }
+    .fe-side { padding:2rem; border-left:1px solid var(--border); background:rgba(0,0,0,0.15); }
+    .fe-stat { margin-bottom:1.35rem; }
+    .fe-stat-n { font-family:var(--font-serif); font-size:1.75rem; color:var(--gold); line-height:1; }
+    .fe-stat-l { font-size:var(--fs-2xs); letter-spacing:0.14em; text-transform:uppercase; color:var(--warm); margin-top:0.25rem; }
+
+    @media (max-width: 820px) {
+      .fb, .fe-cols { grid-template-columns:1fr; }
+      .fe-side { border-left:none; border-top:1px solid var(--border); }
+      .fb-photo { min-height:260px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="nav" class="scrolled">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">Reliance<span> Legal </span>Services</a>
+    <ul class="nav-links"><li><a href="index.html">← Back to site</a></li></ul>
+  </div>
+</nav>
+
+<div class="container opt-wrap" style="padding-top:calc(var(--nav-height) + 3rem);">
+
+  <div class="section-eyebrow">Choose a direction</div>
+  <h1 style="font-family:var(--font-serif);font-size:var(--fs-3xl);font-weight:300;margin-bottom:0.75rem;">Founder card options</h1>
+  <p class="opt-note" style="margin-bottom:3.5rem;">
+    Five treatments for the same content. Tell me which number you want and I will make it the live version in
+    <code>index.html</code>. Each one is already responsive and uses the existing type scale and palette.
+  </p>
+
+  <!-- A -->
+  <div class="opt-block">
+    <div class="opt-head"><span class="opt-num">01</span><span class="opt-name">Editorial split</span><span class="opt-tag">current</span></div>
+    <p class="opt-note">Portrait at 300px against a text column. Balanced, reads like a firm profile page. Safe and professional; the photo has to be good because it occupies a third of the card.</p>
+    <div class="founder-card">
+      <div class="founder-photo">
+        <img src="assets/images/MA_Khalque_Profile.jpeg" alt="M. A. Khaleque" />
+        <div class="founder-photo-badge">Founder</div>
+      </div>
+      <div class="founder-info">
+        <h3 class="founder-name">M. A. Khaleque</h3>
+        <p class="founder-role">Founder &amp; Principal Advocate</p>
+        <p class="founder-bio">With decades at the bar, M. A. Khaleque is known for courtroom mastery and strategic clarity in high-stakes commercial litigation. He founded the firm on a single principle: deliver justice without compromise.</p>
+        <div class="founder-credentials">
+          <span class="cred-tag">Supreme Court Bar</span><span class="cred-tag">Civil Litigation</span><span class="cred-tag">Corporate Law</span>
+        </div>
+        <div class="social-links"><a href="#" class="social-link">in</a><a href="#" class="social-link">✉</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B -->
+  <div class="opt-block">
+    <div class="opt-head"><span class="opt-num">02</span><span class="opt-name">Tighter split</span><span class="opt-tag">previous version</span></div>
+    <p class="opt-note">The earlier layout: narrower photo column, more room for the biography. Text-forward — better if the copy is the selling point rather than the portrait.</p>
+    <div class="fb">
+      <div class="fb-photo">
+        <img src="assets/images/MA_Khalque_Profile.jpeg" alt="M. A. Khaleque" />
+        <div class="fb-badge">Founder</div>
+      </div>
+      <div class="fb-info">
+        <h3 style="font-family:var(--font-serif);font-size:var(--fs-2xl);font-weight:500;margin-bottom:0.3rem;">M. A. Khaleque</h3>
+        <p style="font-size:var(--fs-xs);letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:1.35rem;">Founder &amp; Principal Advocate</p>
+        <p style="font-size:var(--fs-base);color:var(--warm);line-height:1.85;margin-bottom:1.35rem;">With decades at the bar, M. A. Khaleque is known for courtroom mastery and strategic clarity in high-stakes commercial litigation. He founded the firm on a single principle: deliver justice without compromise. He has been recognised among the leading practitioners in Bangladesh for trailblazing work in commercial and civil disputes.</p>
+        <div class="founder-credentials">
+          <span class="cred-tag">Supreme Court Bar</span><span class="cred-tag">37+ Years</span><span class="cred-tag">Civil Litigation</span><span class="cred-tag">Corporate Law</span>
+        </div>
+        <div class="social-links"><a href="#" class="social-link">in</a><a href="#" class="social-link">✉</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C -->
+  <div class="opt-block">
+    <div class="opt-head"><span class="opt-num">03</span><span class="opt-name">Centred plaque</span></div>
+    <p class="opt-note">Circular portrait, centred text, hairline rule. Formal and understated — closest to how a barristers' chambers or a bar association actually presents its principal. Works with a less-than-perfect photo because the crop is small.</p>
+    <div class="fc">
+      <div class="fc-photo"><img src="assets/images/MA_Khalque_Profile.jpeg" alt="M. A. Khaleque" /></div>
+      <span class="badge badge-gold">Founder</span>
+      <h3 style="font-family:var(--font-serif);font-size:var(--fs-2xl);font-weight:500;margin:0.9rem 0 0.3rem;">M. A. Khaleque</h3>
+      <p style="font-size:var(--fs-xs);letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);">Founder &amp; Principal Advocate</p>
+      <div class="fc-rule"></div>
+      <p class="fc-bio" style="font-size:var(--fs-base);color:var(--warm);line-height:1.85;">With decades at the bar, M. A. Khaleque is known for courtroom mastery and strategic clarity in high-stakes commercial litigation. He founded the firm on a single principle: deliver justice without compromise.</p>
+      <div class="founder-credentials" style="justify-content:center;">
+        <span class="cred-tag">Supreme Court Bar</span><span class="cred-tag">37+ Years</span><span class="cred-tag">Civil Litigation</span>
+      </div>
+      <div class="social-links" style="justify-content:center;"><a href="#" class="social-link">in</a><a href="#" class="social-link">✉</a></div>
+    </div>
+  </div>
+
+  <!-- D -->
+  <div class="opt-block">
+    <div class="opt-head"><span class="opt-num">04</span><span class="opt-name">Full-bleed portrait</span><span class="opt-tag">boldest</span></div>
+    <p class="opt-note">Photo fills the card, text sits in a gradient at the base. Most striking of the five and the most demanding — it needs a high-resolution portrait with headroom at the top. If the photo is weak this option will expose it.</p>
+    <div class="fd">
+      <div class="fd-img"><img src="assets/images/MA_Khalque_Profile.jpeg" alt="M. A. Khaleque" /></div>
+      <div class="fd-fade"></div>
+      <div class="fd-body">
+        <span class="badge badge-gold" style="margin-bottom:0.9rem;">Founder</span>
+        <h3 style="font-family:var(--font-serif);font-size:clamp(1.9rem,3vw,2.5rem);font-weight:400;line-height:1.1;margin-bottom:0.4rem;">M. A. Khaleque</h3>
+        <p style="font-size:var(--fs-xs);letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:1.15rem;">Founder &amp; Principal Advocate</p>
+        <p style="font-size:var(--fs-base);color:var(--warm);line-height:1.8;max-width:520px;margin-bottom:1.35rem;">Decades at the bar, known for courtroom mastery and strategic clarity in high-stakes commercial litigation.</p>
+        <div class="founder-credentials"><span class="cred-tag">Supreme Court Bar</span><span class="cred-tag">37+ Years</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- E -->
+  <div class="opt-block">
+    <div class="opt-head"><span class="opt-num">05</span><span class="opt-name">Letterhead</span><span class="opt-tag">recommended</span></div>
+    <p class="opt-note">Small circular avatar in a masthead bar, biography and a credentials sidebar below. Treats the founder as an institution rather than a personality — which is what a law firm is selling. The photo is a detail, not the subject, so it is the most robust choice and the one I would ship.</p>
+    <div class="fe">
+      <div class="fe-top">
+        <div class="fe-avatar"><img src="assets/images/MA_Khalque_Profile.jpeg" alt="M. A. Khaleque" /></div>
+        <div>
+          <h3 style="font-family:var(--font-serif);font-size:var(--fs-2xl);font-weight:500;line-height:1.15;">M. A. Khaleque</h3>
+          <p style="font-size:var(--fs-xs);letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-top:0.2rem;">Founder &amp; Principal Advocate</p>
+        </div>
+        <div style="margin-left:auto;"><span class="badge badge-gold">Est. 1987</span></div>
+      </div>
+      <div class="fe-cols">
+        <div class="fe-main">
+          <p style="font-size:var(--fs-base);color:var(--warm);line-height:1.85;margin-bottom:1.15rem;">With decades at the bar, M. A. Khaleque is known for courtroom mastery and strategic clarity in high-stakes commercial litigation. He founded the firm on a single principle: deliver justice without compromise.</p>
+          <p style="font-size:var(--fs-base);color:var(--warm);line-height:1.85;margin-bottom:1.5rem;">He has been recognised among the leading practitioners in Bangladesh for trailblazing work in commercial and civil disputes.</p>
+          <div class="social-links"><a href="#" class="social-link">in</a><a href="#" class="social-link">✉</a></div>
+        </div>
+        <div class="fe-side">
+          <div class="fe-stat"><div class="fe-stat-n">37+</div><div class="fe-stat-l">Years at the bar</div></div>
+          <div class="fe-stat"><div class="fe-stat-n">2,400+</div><div class="fe-stat-l">Matters handled</div></div>
+          <div style="font-size:var(--fs-2xs);letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:0.7rem;">Admissions</div>
+          <div class="founder-credentials" style="margin-bottom:0;">
+            <span class="cred-tag">Supreme Court Bar</span><span class="cred-tag">Civil Litigation</span><span class="cred-tag">Corporate Law</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>
